@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>블랙잭 대결</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="celebration-banner" class="banner-overlay">
+    <div class="banner-text">🂡 BLACKJACK! 🂡</div>
+  </div>
+
+  <div class="game-container">
+    <h1>🃏 블랙잭 대결</h1>
+
+    <div class="scoreboard">
+      <div class="score-box">
+        <span class="score-label">플레이어</span>
+        <span id="player-score" class="score-value">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-label">푸시</span>
+        <span id="draw-score" class="score-value">0</span>
+      </div>
+      <div class="score-box">
+        <span class="score-label">딜러</span>
+        <span id="computer-score" class="score-value">0</span>
+      </div>
+      <div class="score-box high-score-box">
+        <span class="score-label">🏆 최고 점수</span>
+        <span id="high-score" class="score-value">0</span>
+      </div>
+    </div>
+
+    <div class="money-bar">
+      <div class="money-box">
+        <span class="score-label">💰 보유 자금</span>
+        <span id="bankroll" class="score-value">1000</span>
+      </div>
+      <div class="money-box bet-box">
+        <span class="score-label">🎯 현재 베팅액</span>
+        <span id="current-bet" class="score-value">0</span>
+      </div>
+    </div>
+
+    <div id="betting-panel" class="betting-panel">
+      <div class="chip-row">
+        <button class="chip-btn" data-chip="10">🪙 10</button>
+        <button class="chip-btn" data-chip="50">🪙 50</button>
+        <button class="chip-btn" data-chip="100">🪙 100</button>
+        <button class="chip-btn" data-chip="500">🪙 500</button>
+        <button id="clear-bet-btn" class="chip-btn clear-chip">↺ 초기화</button>
+        <button id="reset-bankroll-btn" class="chip-btn clear-chip" hidden>💸 자금 리셋 (1000)</button>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="hand-block dealer-hand">
+        <div class="hand-header">
+          <h2>딜러</h2>
+          <span id="dealer-total" class="hand-total">?</span>
+        </div>
+        <div id="dealer-cards" class="card-row"></div>
+      </div>
+
+      <div id="player-hands" class="player-hands"></div>
+    </div>
+
+    <div id="result-message" class="result-message">칩을 선택해서 베팅하세요!</div>
+
+    <div class="controls">
+      <button id="start-btn" class="btn" disabled>🃏 딜 시작</button>
+      <button id="insure-btn" class="btn insure" hidden>🛡️ 인슈어런스</button>
+      <button id="decline-insurance-btn" class="btn decline" hidden>🚫 거절</button>
+      <button id="hit-btn" class="btn" hidden>➕ 히트</button>
+      <button id="stand-btn" class="btn stand" hidden>✋ 스탠드</button>
+      <button id="split-btn" class="btn split" hidden>🔀 스플릿</button>
+      <button id="double-btn" class="btn double" hidden>💰 더블다운</button>
+      <button id="restart-btn" class="btn restart" hidden>🔄 다시하기</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
